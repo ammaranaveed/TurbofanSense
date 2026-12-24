@@ -1,0 +1,5 @@
+subset,columns,all_columns_numeric,train_file_kb,train_rows,train_engines,test_rows,test_engines,rul_labels,rul_matches_test_engines,missing_values,duplicate_rows,train_ids_ok,train_cycles_ok,test_ids_ok,test_cycles_ok,train_cycles_min,train_cycles_mean,train_cycles_max,test_cycles_min,test_cycles_mean,test_cycles_max,test_engines_shorter_than_30,test_rul_min,test_rul_max,n_constant_sensors,constant_sensors
+FD001,26,True,3433.0,20631,100,13096,100,100,True,0,0,True,True,True,True,128,206.3,362,31,131.0,303,0,7,145,6,"sensor_1, sensor_5, sensor_10, sensor_16, sensor_18, sensor_19"
+FD002,26,True,8869.6,53759,260,33991,259,259,True,0,0,True,True,True,True,128,206.8,378,21,131.2,367,6,6,194,0,none
+FD003,26,True,4115.1,24720,100,16596,100,100,True,0,0,True,True,True,True,145,247.2,525,38,166.0,475,0,6,145,5,"sensor_1, sensor_5, sensor_16, sensor_18, sensor_19"
+FD004,26,True,10108.1,61249,249,41214,248,248,True,0,0,True,True,True,True,128,246.0,543,19,166.2,486,11,6,195,0,none

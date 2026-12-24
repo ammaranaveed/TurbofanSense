@@ -1,0 +1,38 @@
+# TurbofanSense central configuration. All tunable values live here.
+project:
+  name: TurbofanSense
+  seed: 42
+
+data:
+  subset: FD001
+  raw_dir: data/raw
+  processed_dir: data/processed
+  window_size: 30
+  stride: 1
+  rul_cap: 125
+  constant_std_threshold: 0.000001
+  val_fraction: 0.2
+  n_clusters: 6
+
+training:
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 60
+  early_stopping_patience: 10
+
+model:
+  architecture: lstm
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: TurbofanSense_Experiments
+  registered_model_name: TurbofanSense-RUL
+
+optuna:
+  n_trials: 12
+  storage: sqlite:///optuna_study.db
+  study_name: turbofansense_fd001
