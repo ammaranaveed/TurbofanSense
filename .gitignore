@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw and processed data (never upload the dataset)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Local databases and experiment storage
+*.db
+*.sqlite
+mlruns/
+mlartifacts/
+
+# Large artifacts (checkpoints, saved models)
+artifacts/*
+!artifacts/.gitkeep
+
+# Notebooks and editor files
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
