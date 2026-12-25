@@ -1,0 +1,52 @@
+{
+  "subset": "FD001",
+  "architecture": "lstm",
+  "study_name": "turbofansense_fd001_lstm",
+  "n_trials": 12,
+  "best_trial": 6,
+  "best_params": {
+    "learning_rate": 0.00205757779723065,
+    "weight_decay": 0.0004822365705218565,
+    "batch_size": 128,
+    "hidden_size": 32,
+    "num_layers": 2,
+    "dropout": 0.30000000000000004,
+    "window_size": 50
+  },
+  "best_validation_rmse": 10.811818493960484,
+  "baseline": {
+    "val_rmse": 13.140611738830428,
+    "test_rmse": 14.991830489084252,
+    "test_mae": 11.455670166015626,
+    "test_nasa_score": 432.32866991463106
+  },
+  "tuned": {
+    "val_rmse": 10.811818493960484,
+    "test_rmse": 15.677695853098923,
+    "test_mae": 11.155661573410034,
+    "test_nasa_score": 328.3211908581413,
+    "mlflow_run_id": "0ad45e33806a4493a9412384a231ca19",
+    "run_dir": "C:\\Users\\User\\Desktop\\TurbofanSense\\artifacts\\runs\\FD001_lstm_20261225_153458_016",
+    "settings": {
+      "subset": "FD001",
+      "architecture": "lstm",
+      "window_size": 50,
+      "stride": 1,
+      "rul_cap": 125,
+      "val_fraction": 0.2,
+      "n_clusters": 6,
+      "constant_std_threshold": 1e-06,
+      "seed": 42,
+      "batch_size": 128,
+      "learning_rate": 0.00205757779723065,
+      "weight_decay": 0.0004822365705218565,
+      "epochs": 60,
+      "patience": 10,
+      "grad_clip": 1.0,
+      "hidden_size": 32,
+      "num_layers": 2,
+      "dropout": 0.30000000000000004
+    }
+  },
+  "verdict": "Validation RMSE changed from 13.14 to 10.81 (2.33 cycles lower). This is a single-seed measurement."
+}

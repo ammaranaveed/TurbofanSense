@@ -1,0 +1,67 @@
+{
+  "study_name": "turbofansense_fd001_lstm",
+  "subset": "FD001",
+  "architecture": "lstm",
+  "best_trial": 6,
+  "best_validation_rmse": 10.811818493960484,
+  "best_params": {
+    "learning_rate": 0.00205757779723065,
+    "weight_decay": 0.0004822365705218565,
+    "batch_size": 128,
+    "hidden_size": 32,
+    "num_layers": 2,
+    "dropout": 0.30000000000000004,
+    "window_size": 50
+  },
+  "search_space": {
+    "learning_rate": {
+      "type": "float",
+      "low": 0.0001,
+      "high": 0.005,
+      "log": true
+    },
+    "weight_decay": {
+      "type": "float",
+      "low": 1e-06,
+      "high": 0.01,
+      "log": true
+    },
+    "batch_size": {
+      "type": "categorical",
+      "choices": [
+        64,
+        128,
+        256
+      ]
+    },
+    "hidden_size": {
+      "type": "categorical",
+      "choices": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    "num_layers": {
+      "type": "int",
+      "low": 1,
+      "high": 3
+    },
+    "dropout": {
+      "type": "float",
+      "low": 0.0,
+      "high": 0.5,
+      "step": 0.1
+    },
+    "window_size": {
+      "type": "categorical",
+      "choices": [
+        20,
+        30,
+        40,
+        50
+      ]
+    }
+  }
+}
