@@ -25,6 +25,8 @@ def predict_array(
 
 
 @torch.no_grad()
+# Weight each batch loss by its sample count so that a smaller
+# final batch does not contribute equally to a full batch.
 def evaluation_pass(
     model: nn.Module, loader: DataLoader, loss_fn: nn.Module, device: torch.device
 ) -> float:
