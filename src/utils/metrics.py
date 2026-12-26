@@ -62,7 +62,12 @@ def nasa_score(y_true, y_pred) -> float:
 
 
 def compute_metrics(y_true, y_pred) -> dict[str, float]:
-    """Return RMSE, MAE and the NASA score in one dictionary."""
+    """Return RMSE, MAE and the NASA score in one dictionary.
+
+RMSE and MAE measure prediction errors in RUL cycles.
+The NASA score applies an asymmetric penalty to prediction errors.
+Lower values indicate better performance for all three metrics.
+"""
     return {
         "rmse": rmse(y_true, y_pred),
         "mae": mae(y_true, y_pred),
