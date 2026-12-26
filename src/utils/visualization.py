@@ -39,7 +39,12 @@ def plot_training_curves(history: dict[str, list[float]], best_epoch: int,
 
 
 def plot_predicted_vs_actual(y_true, y_pred, path: Path | str, title: str = "Predicted vs actual RUL") -> Path:
-    """Scatter plot; a perfect model lies on the diagonal."""
+    """Visualize predicted RUL against actual RUL using a scatter plot.
+
+Points above the diagonal indicate overestimated remaining life,
+while points below it indicate underestimated remaining life.
+Points closer to the diagonal represent more accurate predictions.
+"""
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     limit = float(max(y_true.max(), y_pred.max())) * 1.05
     fig, axis = plt.subplots(figsize=(5.5, 5.5))
