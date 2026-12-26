@@ -38,7 +38,12 @@ def describe(value) -> str:
 
 
 def trace(model: nn.Module, batch: torch.Tensor) -> None:
-    """Run one forward pass and print the output shape of every leaf layer."""
+    """Run one forward pass and print the output shape of every leaf layer.
+
+Forward hooks capture intermediate layer outputs during prediction.
+Evaluation mode and disabled gradients ensure that tracing does
+not perform a training step or update model parameters.
+"""
     handles = []
 
     def make_hook(name):
