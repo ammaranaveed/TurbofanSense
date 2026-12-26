@@ -205,7 +205,11 @@ def tune(
     prepared_cache: dict[int, PreparedData] = {}
 
     def prepared_for(settings: RunSettings) -> PreparedData:
-        """Windows depend on window_size, so build each size only once."""
+        """Reuse preprocessed data for trials with the same window size.
+
+Caching avoids repeated preprocessing when multiple Optuna
+trials use an identical window size, reducing tuning overhead.
+"""
         if settings.window_size not in prepared_cache:
             prepared_cache[settings.window_size] = build_prepared_data(
                 subset=settings.subset, window_size=settings.window_size, stride=settings.stride,
