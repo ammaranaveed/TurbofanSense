@@ -64,7 +64,11 @@ def _markdown_table(table: pd.DataFrame, digits: int = 2) -> str:
 
 
 def group_means(results: pd.DataFrame, by: str) -> pd.DataFrame:
-    """Mean test RMSE per model, grouped by 'operating_conditions' or 'fault_modes'."""
+    """Mean test RMSE per model, grouped by operating conditions or fault modes.
+
+Each available subset contributes equally to the group mean.
+This is not an engine-count-weighted average across subsets.
+"""
     frame = results.copy()
     frame["operating_conditions"] = frame["subset"].map(lambda s: SUBSET_INFO[s][0])
     frame["fault_modes"] = frame["subset"].map(lambda s: SUBSET_INFO[s][1])
