@@ -32,7 +32,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--subsets", nargs="+", default=list(SUBSETS), help="default: all four")
     parser.add_argument("--archs", nargs="+", default=["mlp", "cnn", "lstm"])
     parser.add_argument("--epochs", type=int, help="override max epochs (quick checks)")
-    parser.add_argument("--no-mlflow", action="store_true")
+    parser.add_argument(
+    "--no-mlflow",
+    action="store_true",
+    help="Disable MLflow tracking while still running benchmarks and saving local results.")
     parser.add_argument("--summary-only", action="store_true", help="only rebuild the report and charts")
     return parser.parse_args()
 
