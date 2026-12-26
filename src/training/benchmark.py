@@ -45,7 +45,12 @@ def run_benchmark(
     artifacts_root: Path | str | None = None,
     raw_dir: Path | str | None = None,
 ) -> pd.DataFrame:
-    """Train every architecture on every subset (one parent run per subset)."""
+    """Train every architecture on every subset.
+
+All architectures within a subset share the same prepared data
+for a consistent comparison. When MLflow tracking is enabled,
+each subset has a parent run and each model has a nested child run.
+"""
     raw_dir = raw_dir if raw_dir is not None else config["data"]["raw_dir"]
     if tracking is not None:
         setup_mlflow(tracking)
