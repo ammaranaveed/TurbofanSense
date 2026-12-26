@@ -47,7 +47,7 @@ def main() -> int:
     config = load_config()
     subset = (args.subset or config["data"]["subset"]).upper()
     architecture = (args.arch or config["model"]["architecture"]).lower()
-    n_trials = args.trials or int(config["optuna"]["n_trials"])
+    n_trials = args.trials if args.trials is not None else int(config["optuna"]["n_trials"])
     if subset not in SUBSETS or architecture not in MODEL_REGISTRY:
         logging.getLogger("tune").error("Choose a subset from %s and a model from %s.", SUBSETS, sorted(MODEL_REGISTRY))
         return 1
