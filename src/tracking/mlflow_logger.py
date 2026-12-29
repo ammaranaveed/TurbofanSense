@@ -63,15 +63,9 @@ def setup_mlflow(tracking: TrackingConfig) -> str:
 
 
 def make_epoch_callback() -> Callable[[int, dict[str, float]], None]:
-   """Create a callback for logging training metrics to MLflow.
+    """Create a callback for logging training metrics to MLflow."""
 
-Args passed to the callback:
-    epoch: Training epoch used as the MLflow step.
-    metrics: Dictionary of metric names and numeric values.
+    def callback(epoch: int, metrics: dict[str, float]) -> None:
+        mlflow.log_metrics(metrics, step=epoch)
 
-The callback should be called within an active MLflow run
-to associate metrics with the correct training experiment.
-"""
-def callback(epoch: int, metrics: dict[str, float]) -> None:
-    mlflow.log_metrics(metrics, step=epoch)
     return callback

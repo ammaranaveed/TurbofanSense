@@ -1,13 +1,18 @@
 """Tests for the main.py command line entry point."""
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 
 import pytest
 
-import main
 from src.utils.config import PROJECT_ROOT
+
+# Load root main.py explicitly so api/main.py cannot shadow it in sys.modules
+_spec = importlib.util.spec_from_file_location("root_main", PROJECT_ROOT / "main.py")
+main = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(main)
 
 
 def test_every_command_maps_to_an_existing_script():
