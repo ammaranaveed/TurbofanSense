@@ -30,9 +30,14 @@ def required_files() -> list[str]:
 
 
 def resolve_raw_dir(raw_dir: Path | str | None = None) -> Path:
-    """Find the folder that contains all twelve dataset files.
+    """Locate the directory containing all twelve required dataset files.
 
-    The ZIP may extract into a sub-folder, so we search inside ``raw_dir``.
+    Searches the specified raw data directory and its matching
+    subdirectories to handle different ZIP extraction structures.
+
+    Raises:
+        DatasetFileError: If the raw directory does not exist or
+            all twelve required files cannot be found.
     """
     base = Path(raw_dir) if raw_dir else DEFAULT_RAW_DIR
     if not base.is_absolute():
@@ -63,7 +68,12 @@ def subset_file(kind: str, subset: str, raw_dir: Path | str | None = None) -> Pa
 
 
 def _read_engine_table(path: Path) -> pd.DataFrame:
-    """Read a train/test file (26 whitespace-separated columns)."""
+    """Read and validate a NASA C-MAPSS train/test data file.
+
+    Loads the whitespace-separated data, checks that it contains
+    all 26 expected columns, assigns column names, and converts
+    unit_id and cycle to integer types.
+    """
     frame = pd.read_csv(path, sep=r"\s+", header=None)
     if frame.shape[1] != len(ALL_COLUMNS):
         raise DatasetFileError(
@@ -88,9 +98,14 @@ def load_test(subset: str, raw_dir: Path | str | None = None) -> pd.DataFrame:
 
 
 def load_rul(subset: str, raw_dir: Path | str | None = None) -> pd.Series:
-    """Load the true RUL of each test engine's last observed cycle.
+    """Load the true Remaining Useful Life (RUL) values for test engines.
 
-    The returned Series is indexed by unit_id (1..N).
+    Each value represents the remaining useful life corresponding
+    to a test engine's last observed cycle.
+
+    Returns:
+        A pandas Series containing integer RUL values, indexed by
+        unit_id starting from 1.
     """
     path = subset_file("RUL", subset, raw_dir)
     logger.info("Loading %s", path.name)
