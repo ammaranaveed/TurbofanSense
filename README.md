@@ -7,6 +7,8 @@
 ![MLflow](https://img.shields.io/badge/MLflow-3.18-0194E2?logo=mlflow&logoColor=white)
 ![Optuna](https://img.shields.io/badge/Optuna-5.1-5A67D8)
 ![License](https://img.shields.io/badge/License-MIT-green)
+![FastAPI](https://img.shields.io/badge/FastAPI-NumPy-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 
 Predictive maintenance and Remaining Useful Life (RUL) estimation for simulated
 turbofan engines, built from scratch with **PyTorch**, tracked with **MLflow**
@@ -23,13 +25,15 @@ and tuned with **Optuna**. The project runs completely on a laptop CPU.
 5. [Project structure](#project-structure)
 6. [Getting started](#getting-started)
 7. [Usage](#usage)
-8. [Methodology](#methodology)
-9. [Experiment tracking with MLflow](#experiment-tracking-with-mlflow)
-10. [Testing](#testing)
-11. [Limitations](#limitations)
-12. [Future work](#future-work)
-13. [References and attribution](#references-and-attribution)
-14. [License](#license)
+8. [Web app, API & deployment](#web-app-api--deployment)
+9. [Methodology](#methodology)
+10. [Experiment tracking with MLflow](#experiment-tracking-with-mlflow)
+11. [Testing](#testing)
+12. [Limitations](#limitations)
+13. [Future work](#future-work)
+14. [References and attribution](#references-and-attribution)
+15. [License](#license)
+
 
 ## Overview
 
@@ -63,6 +67,9 @@ Technically this is a **time-series regression** problem:
 * Prediction script that reloads the registered model and its preprocessing **in a fresh Python process**.
 * Over 150 automated tests, including an end-to-end smoke test, MLflow logging/reload tests and a
   subprocess test of the prediction script.
+* **FastAPI + NumPy serving layer** (`api/`) using an exported bundle (`api/bundle/`) without PyTorch or MLflow at inference time[cite: 5].
+* **React + Vite dashboard** (`frontend/`) deployed on Vercel (`https://turbofan-sense.vercel.app`).
+* **181 automated tests** passing in the full pytest suite, including API and CLI entry-point tests.  
 
 ## Results
 
@@ -240,6 +247,25 @@ python main.py tune --trials 2 --no-final                 # short pilot
 The default benchmark took about 30 minutes on a laptop CPU in our runs (the LSTM needed roughly 2-5 minutes
 per subset); a single FD001 training takes a couple of minutes.
 
+## Web app, API & deployment
+
+The repository includes a FastAPI serving backend (`api/`) and a React + Vite dashboard (`frontend/`). Full hosting notes are in [DEPLOYMENT.md](DEPLOYMENT.md)[cite: 5].
+
+### Run locally
+
+```powershell
+# Terminal 1: FastAPI backend
+cd api
+pip install -r requirements.txt
+uvicorn main:app --reload              # [http://127.0.0.1:8000](http://127.0.0.1:8000) (/docs, /api/health)
+
+# Terminal 2: React/Vite frontend
+cd frontend
+copy .env.example .env                 # points VITE_API_URL at [http://127.0.0.1:8000](http://127.0.0.1:8000)
+npm install
+npm run dev                            # http://localhost:5173
+
+```
 ## Methodology
 
 **RUL target.** For a training engine: `RUL = last cycle - current cycle`, clipped at 125 cycles.
@@ -311,6 +337,7 @@ automatically when the data is missing.
 * Only the LSTM on FD001 was tuned; the other subsets use default hyperparameters.
 * No prediction uncertainty is produced.
 * The logged model is stored with pickle; loading it requires the same version of this code.
+* The frontend is hosted on Vercel while the FastAPI backend is currently run locally rather than permanently deployed.
 
 ## Future work
 
